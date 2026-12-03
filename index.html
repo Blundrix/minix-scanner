@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; background: #121212; color: #fff; font-family: sans-serif; font-size: 16px; }
+    #reader { width: 90vw; max-width: 350px; }
+  </style>
+</head>
+<body>
+  <div id="reader"></div>
+  <p id="result">Waiting...</p>
+  <script>
+    const scanner = new Html5QrcodeScanner("reader", { fps: 10, qrbox: 250 });
+    scanner.render((text) => {
+      document.getElementById("result").innerText = text;
+    });
+  </script>
+</body>
+</html>
